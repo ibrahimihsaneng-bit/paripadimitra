@@ -1,4 +1,4 @@
-// KalyanaMitra Kerala - Main Interactive Application Logic
+// ParipadiMitra Kerala - Main Interactive Application Logic
 
 // Application State
 const state = {
@@ -235,7 +235,7 @@ function shareBOMOnWhatsApp() {
   const result = calculateWeddingBOM(state.currentMenu, state.currentGuests);
   if (!result) return;
 
-  let message = `*KalyanaMitra Kerala - Wedding Raw Material Requirement List*\n`;
+  let message = `*ParipadiMitra Kerala - Wedding Raw Material Requirement List*\n`;
   message += `Menu: ${result.menu.name}\n`;
   message += `Guest Count: ${state.currentGuests} Guests\n\n`;
   message += `*Calculated Ingredients (BOM):*\n`;
@@ -249,7 +249,7 @@ function shareBOMOnWhatsApp() {
   message += `\n• Cook Labour Fee (~₹45/plate): ₹${result.masterCookLabour.toLocaleString('en-IN')}`;
   message += `\n• Total Direct Cost: *₹${result.totalDirectCost.toLocaleString('en-IN')}*`;
   message += `\n• (Direct Savings vs Caterer: ~₹${result.estimatedSavings.toLocaleString('en-IN')})\n`;
-  message += `\nGenerated via KalyanaMitra (Zero-Commission Wholesale Hub).`;
+  message += `\nGenerated via ParipadiMitra (Zero-Commission Wholesale Hub).`;
 
   const encoded = encodeURIComponent(message);
   window.open(`https://wa.me/?text=${encoded}`, '_blank');
@@ -492,7 +492,7 @@ function renderNearbyRatesAnalysis(lat, lng) {
     if (!v) return '';
 
     const waText = encodeURIComponent(
-      `Hello ${v.owner}! I found ${v.name} on KalyanaMitra live GPS search.\n` +
+      `Hello ${v.owner}! I found ${v.name} on ParipadiMitra live GPS search.\n` +
       `I am located approximately ${v.distanceKm} km from your shop. Could you confirm bulk wholesale pricing and delivery availability for an upcoming wedding?`
     );
     const waLink = `https://wa.me/${v.whatsapp}?text=${waText}`;
@@ -1052,7 +1052,7 @@ function renderVendors() {
     const districtName = KERALA_DISTRICTS.find(d => d.id === v.district)?.name || 'Kerala';
     const distanceNote = v.distanceKm !== null ? `I am located approximately ${v.distanceKm} km from your shop. ` : '';
     const waText = encodeURIComponent(
-      `Hello ${v.owner}! I found your shop "${v.name}" on KalyanaMitra Kerala.\n\n` +
+      `Hello ${v.owner}! I found your shop "${v.name}" on ParipadiMitra Kerala.\n\n` +
       `I am organizing a wedding in ${districtName}. ${distanceNote}Could you please share your latest bulk wholesale rates, minimum order quantity, and doorstep delivery options?\n\n` +
       `Thank you!`
     );
@@ -1222,7 +1222,7 @@ function renderVegetablesCatalog() {
 
   grid.innerHTML = items.map(item => {
     const waText = encodeURIComponent(
-      `Hello! I am contacting via KalyanaMitra Wholesale Vegetable Hub.\n\n` +
+      `Hello! I am contacting via ParipadiMitra Wholesale Vegetable Hub.\n\n` +
       `I want to enquire / order bulk wholesale: *${item.name}*\n` +
       `Package: *${item.bulkUnit}* (~₹${item.bulkPrice})\n` +
       `Please let me know today's live auction rate, current stock, and doorstep delivery time to my location in Kerala.\n\n` +
@@ -1357,7 +1357,7 @@ function renderUtensilsDualCatalog() {
   grid.innerHTML = items.map(item => {
     const actionLabel = isRent ? 'Book Daily Rental' : 'Buy Wholesale Carton';
     const waText = encodeURIComponent(
-      `Hello! I found ${item.name} on KalyanaMitra.\n\n` +
+      `Hello! I found ${item.name} on ParipadiMitra.\n\n` +
       `I am interested in: *${isRent ? 'RENTING PER DAY' : 'BUYING WHOLESALE CARTONS'}*\n` +
       `Item: *${item.name}*\n` +
       `Rate: *${isRent ? '₹' + item.rentRatePerDay + ' ' + item.rentUnit : '₹' + item.buyWholesalePrice + ' ' + item.buyUnit}*\n` +
@@ -1676,7 +1676,7 @@ function exportProcurementListWhatsApp() {
   }
 
   const totalCost = state.procurementList.reduce((acc, cur) => acc + cur.cost, 0);
-  let message = `*KalyanaMitra Kerala - Wedding Bulk Sourcing Quotation Sheet*\n`;
+  let message = `*ParipadiMitra Kerala - Wedding Bulk Sourcing Quotation Sheet*\n`;
   message += `Date: ${new Date().toLocaleDateString('en-IN')}\n\n`;
   message += `*Required Items List:*\n`;
 
@@ -1686,7 +1686,7 @@ function exportProcurementListWhatsApp() {
 
   message += `\n*Estimated Wholesale Target: ₹${totalCost.toLocaleString('en-IN')}*\n\n`;
   message += `Please provide your best wholesale bundle rate and doorstep delivery availability for this requirement.\n`;
-  message += `Generated via KalyanaMitra Kerala.`;
+  message += `Generated via ParipadiMitra Kerala.`;
 
   const encoded = encodeURIComponent(message);
   window.open(`https://wa.me/?text=${encoded}`, '_blank');
@@ -1846,7 +1846,7 @@ function shareLabourOnWhatsApp() {
   if (typeof calculateLabourCostBreakdown !== 'function') return;
   const result = calculateLabourCostBreakdown(state.currentMenu, state.currentGuests);
   if (!result) return;
-  let msg = `*KalyanaMitra Kerala - Catering Kitchen Labour Rate Card*\n`;
+  let msg = `*ParipadiMitra Kerala - Catering Kitchen Labour Rate Card*\n`;
   msg += `Guest Count: ${state.currentGuests} Guests\n`;
   msg += `Menu Type: ${result.isSadya ? 'Traditional Sadya' : 'Non-Veg / Biryani'}\n\n`;
   msg += `*Staff & Wage Breakdown:*\n`;
@@ -1857,7 +1857,7 @@ function shareLabourOnWhatsApp() {
   msg += `5. Welcome Drinks Counter (${result.teaBoysCount} staff): ₹${result.teaCost.toLocaleString('en-IN')}\n\n`;
   msg += `*Total Kitchen Team: ${result.totalStaffCount} Members*\n`;
   msg += `*Total Estimated Labour: ₹${result.totalLabourCost.toLocaleString('en-IN')}* (~₹${result.avgLabourCostPerPlate}/plate)\n\n`;
-  msg += `Standard Kerala fair wage benchmark via KalyanaMitra Kerala.`;
+  msg += `Standard Kerala fair wage benchmark via ParipadiMitra Kerala.`;
 
   window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
 }
@@ -2013,7 +2013,7 @@ function triggerPrintableOrderSheet() {
       <!-- Invoice Header -->
       <div class="flex justify-between items-start border-b-2 border-slate-900 pb-4 mb-6">
         <div>
-          <h1 class="text-2xl font-black text-slate-950 uppercase tracking-tight">KalyanaMitra Kerala</h1>
+          <h1 class="text-2xl font-black text-slate-950 uppercase tracking-tight">ParipadiMitra Kerala</h1>
           <p class="text-xs font-bold text-emerald-800">Direct Wholesale Sourcing Quotation & Purchase Order</p>
           <p class="text-[11px] text-slate-600 mt-0.5">Zero-Commission Wholesale Benchmark Hub • All 14 Kerala Districts</p>
         </div>
@@ -2763,7 +2763,7 @@ function renderKasaragodWeddingHalls() {
         : '<span class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded bg-emerald-100 text-emerald-900 border border-emerald-200">Budget Friendly</span>';
 
     const waText = encodeURIComponent(
-      `Hello! I saw *${h.name}* (${h.locality}, ${distLabel}) on KalyanaMitra Kerala.\n\n` +
+      `Hello! I saw *${h.name}* (${h.locality}, ${distLabel}) on ParipadiMitra Kerala.\n\n` +
       `We are planning a wedding for approx. *${guests} guests*. Could you please share:\n` +
       `1. Exact hall rent for our wedding date (${h.fullPackageRange} range)\n` +
       `2. AC & Generator diesel extra charges\n` +
@@ -3007,7 +3007,7 @@ function openHallCompareModal() {
             <td class="p-3 font-bold bg-slate-50 text-slate-800">Actions</td>
             ${selectedHalls.map(h => {
               const waText = encodeURIComponent(
-                `Hello! I am inquiring about *${h.name}* (${h.locality}) via KalyanaMitra Comparator for a wedding with approx. ${guests} guests.`
+                `Hello! I am inquiring about *${h.name}* (${h.locality}) via ParipadiMitra Comparator for a wedding with approx. ${guests} guests.`
               );
               return `
                 <td class="p-3 border-l border-slate-200 space-y-1.5">

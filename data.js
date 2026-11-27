@@ -1,4 +1,4 @@
-// KalyanaMitra Kerala - Comprehensive Wedding Data Engine
+// ParipadiMitra Kerala - Comprehensive Event & Function Data Engine
 // Real Kerala market benchmarks, culinary BOM ratios, 14-district vendor intelligence & GPS Proximity
 
 const KERALA_DISTRICTS = [
